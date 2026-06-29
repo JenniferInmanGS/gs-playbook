@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gifted Savings School Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#111111;--white:#ffffff;--off:#f8f9fb;--border:#e5e7eb;--muted:#6b7280;--r:14px;--rs:9px;
+  --gc:#16a34a;--gb:#dcfce7;--gm:#22c55e;
+  --bc:#2563eb;--bb:#dbeafe;--bm:#3b82f6;
+  --pc:#db2777;--pb:#fce7f3;--pm:#ec4899;
+  --vc:#7c3aed;--vb:#ede9fe;--vm:#8b5cf6;
+  --ac:#d97706;--ab:#fef3c7;--am:#f59e0b;
+}
+html{scroll-behavior:smooth;}
+body{font-family:"Poppins",sans-serif;background:#fff;color:#111;line-height:1.6;-webkit-font-smoothing:antialiased;}
+#loading{position:fixed;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;gap:1rem;}
+.spin{width:36px;height:36px;border:3px solid #e5e7eb;border-top-color:#22c55e;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#loading p{font-size:.85rem;color:#6b7280;font-weight:500;}
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e5e7eb;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.nav-logo{font-weight:800;font-size:1rem;color:#16a34a;text-decoration:none;}
+.nav-links{display:flex;gap:.15rem;list-style:none;}
+.nav-links a{font-size:.75rem;font-weight:600;color:#6b7280;text-decoration:none;padding:.35rem .8rem;border-radius:7px;transition:color .15s,background .15s;}
+.nav-links a:hover{color:#111;background:#f8f9fb;}
+.hero{padding:5rem 2rem 3.5rem;max-width:860px;margin:0 auto;text-align:center;}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:#dcfce7;color:#16a34a;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.4rem 1rem;border-radius:999px;margin-bottom:1.5rem;}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e;}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:900;line-height:1.08;letter-spacing:-1.5px;margin-bottom:1.1rem;}
+h1 .hl{color:#16a34a;}
+.hero-sub{font-size:1rem;color:#6b7280;max-width:600px;margin:0 auto 2rem;line-height:1.75;}
+.req-note{display:inline-flex;align-items:center;gap:.5rem;background:#fef3c7;color:#d97706;font-size:.78rem;font-weight:600;padding:.55rem 1.1rem;border-radius:9px;}
+.section{max-width:960px;margin:0 auto;padding:3.5rem 2rem;}
+.sec-label{font-size:.67rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#16a34a;margin-bottom:.4rem;}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;letter-spacing:-.6px;line-height:1.18;}
+.sec-intro{color:#6b7280;font-size:.88rem;margin-top:.5rem;}
+.divider{border:none;border-top:1px solid #e5e7eb;margin:0 2rem;}
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.1rem;margin-top:1.75rem;}
+.role-card{background:#fff;border:1.5px solid #e5e7eb;border-radius:var(--r);overflow:hidden;cursor:pointer;transition:border-color .2s,transform .18s;}
+.role-card:hover{transform:translateY(-2px);border-color:#d1d5db;}
+.role-card-hd{padding:1.2rem 1.3rem .9rem;display:flex;gap:.9rem;align-items:flex-start;}
+.role-icon{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.role-title{font-size:.95rem;font-weight:700;line-height:1.2;margin-bottom:.2rem;}
+.role-tag{font-size:.75rem;color:#6b7280;line-height:1.4;}
+.badge{display:inline-flex;align-items:center;font-size:.6rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:.2rem .6rem;border-radius:999px;margin-top:.4rem;}
+.badge-req{background:#fef3c7;color:#d97706;}
+.badge-opt{background:#f8f9fb;color:#6b7280;border:1px solid #e5e7eb;}
+.toggle-hint{padding:.5rem 1.3rem .7rem;font-size:.72rem;color:#6b7280;display:flex;align-items:center;gap:.4rem;border-top:1px solid #e5e7eb;}
+.toggle-arr{transition:transform .3s;display:inline-block;font-size:.65rem;}
+.role-card.active .toggle-arr{transform:rotate(180deg);}
+.role-expand{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.role-expand.open{max-height:700px;}
+.role-expand-in{padding:.1rem 1.3rem 1.3rem;}
+.resp-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.resp-list li{display:flex;align-items:flex-start;gap:.6rem;font-size:.81rem;color:#374151;line-height:1.55;}
+.resp-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:.5rem;}
+.struct-box{background:#f8f9fb;border:1px solid #e5e7eb;border-radius:var(--r);padding:1.75rem 2rem;margin-top:1.75rem;}
+.struct-note{font-size:.85rem;color:#6b7280;line-height:1.7;margin-bottom:1.5rem;}
+.school-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.school-card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--rs);padding:1.1rem 1.25rem;}
+.school-card-title{font-size:.82rem;font-weight:700;margin-bottom:.65rem;}
+.pill-list{display:flex;flex-wrap:wrap;gap:.4rem;}
+.pill{font-size:.68rem;font-weight:600;padding:.25rem .65rem;border-radius:999px;white-space:nowrap;}
+.cl-wrap{margin-top:1rem;}
+.prog-hd{display:flex;justify-content:space-between;font-size:.78rem;color:#6b7280;margin-bottom:.4rem;}
+.prog-track{background:#f8f9fb;border-radius:999px;height:6px;overflow:hidden;margin-bottom:1.5rem;}
+.prog-fill{height:100%;background:#22c55e;border-radius:999px;transition:width .4s ease;}
+.cl-card{background:#fff;border:1px solid #e5e7eb;border-radius:var(--r);overflow:hidden;margin-bottom:.75rem;}
+.phase-hd{padding:1rem 1.3rem;display:flex;align-items:center;gap:.9rem;cursor:pointer;transition:background .15s;}
+.phase-hd:hover{background:#f8f9fb;}
+.phase-num{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.78rem;flex-shrink:0;}
+.phase-txt{flex:1;}
+.phase-title{font-size:.9rem;font-weight:700;}
+.phase-sub{font-size:.72rem;color:#6b7280;margin-top:.1rem;}
+.phase-arr{color:#6b7280;font-size:.72rem;transition:transform .3s;}
+.phase-arr.open{transform:rotate(180deg);}
+.phase-body{display:none;padding:0 1.3rem 1.1rem 3.8rem;}
+.phase-body.open{display:block;}
+.task-row{display:flex;align-items:flex-start;gap:.7rem;padding:.55rem 0;border-bottom:1px solid #f8f9fb;}
+.task-row:last-child{border-bottom:none;}
+.chk{width:17px;height:17px;border:1.5px solid #e5e7eb;border-radius:5px;flex-shrink:0;margin-top:.18rem;cursor:pointer;transition:background .15s,border-color .15s;display:flex;align-items:center;justify-content:center;}
+.chk.done{background:#22c55e;border-color:#22c55e;}
+.chk.done::after{content:"v";color:#fff;font-size:.6rem;font-weight:800;}
+.task-lbl{font-size:.81rem;color:#374151;line-height:1.5;flex:1;}
+.owner-tag{font-size:.62rem;font-weight:700;padding:.18rem .5rem;border-radius:999px;white-space:nowrap;align-self:flex-start;margin-top:.2rem;}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:1.75rem;}
+.tip-card{background:#f8f9fb;border:1px solid #e5e7eb;border-radius:var(--rs);padding:1.2rem 1.25rem;}
+.tip-emoji{font-size:1.4rem;margin-bottom:.5rem;display:block;}
+.tip-title{font-size:.88rem;font-weight:700;margin-bottom:.35rem;}
+.tip-body{font-size:.79rem;color:#4b5563;line-height:1.65;}
+.cs-tag{display:inline-flex;align-items:center;gap:.35rem;background:#ede9fe;color:#7c3aed;font-size:.63rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .65rem;border-radius:999px;margin-top:.65rem;}
+.cs-note{font-size:.75rem;color:#6b7280;line-height:1.6;margin-top:.5rem;}
+.footer-cta{background:#111;color:#fff;padding:4.5rem 2rem;text-align:center;}
+.footer-cta h2{color:#fff;margin-bottom:.85rem;letter-spacing:-.5px;}
+.footer-cta p{color:#9ca3af;font-size:.9rem;margin-bottom:2rem;}
+.btn-row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 1.6rem;border-radius:9px;font-family:"Poppins",sans-serif;font-weight:700;font-size:.87rem;text-decoration:none;cursor:pointer;border:none;transition:opacity .15s,transform .15s;}
+.btn:hover{transform:translateY(-1px);opacity:.9;}
+.btn-primary{background:#22c55e;color:#fff;}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid #374151;}
+@media(max-width:640px){nav{padding:0 1rem;}.nav-links{display:none;}.section{padding:2.5rem 1.1rem;}.school-grid{grid-template-columns:1fr;}h1{letter-spacing:-.75px;}}
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="spin"></div>
+  <p>Loading playbook...</p>
+</div>
+
+<nav>
+  <a class="nav-logo" href="#">GS Playbook</a>
+  <ul class="nav-links">
+    <li><a href="#roles">Roles</a></li>
+    <li><a href="#structure">School structure</a></li>
+    <li><a href="#checklist">Launch checklist</a></li>
+    <li><a href="#tips">Pro tips</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">School implementation playbook</div>
+  <h1>Your team.<br>Your <span class="hl">game plan.</span><br>Every student invested.</h1>
+  <p class="hero-sub">This playbook defines the roles that make Gifted Savings work inside your school -- so every student completes their lessons and claims their portfolio. Know your position. Play your role. Change lives.</p>
+  <div class="req-note">Three roles are required in every school -- the rest scale with your structure</div>
+</div>
+
+<hr class="divider">
+<section class="section" id="roles">
+  <div class="sec-label">The roster</div>
+  <h2>Know your position</h2>
+  <p class="sec-intro">Click any role to expand responsibilities.</p>
+  <div class="roles-grid" id="roles-grid"></div>
+</section>
+
+<hr class="divider">
+<section class="section" id="structure">
+  <div class="sec-label">School structure</div>
+  <h2>Every school is different.<br>Here's how roles scale.</h2>
+  <div class="struct-box">
+    <p class="struct-note">Not every school has every role -- and that's okay. What matters is that the three core roles are always in place. Additional roles layer in as your school's structure supports them.</p>
+    <div class="school-grid" id="school-grid"></div>
+  </div>
+</section>
+
+<hr class="divider">
+<section class="section" id="checklist">
+  <div class="sec-label">The playbook</div>
+  <h2>Launch checklist</h2>
+  <p class="sec-intro">Check items off as you go. Click a phase header to expand.</p>
+  <div class="cl-wrap">
+    <div class="prog-hd"><span>Overall progress</span><span id="prog-txt">0 of 0 complete</span></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div id="cl-container"></div>
+  </div>
+</section>
+
+<hr class="divider">
+<section class="section" id="tips">
+  <div class="sec-label">Pro tips</div>
+  <h2>What the best schools do differently</h2>
+  <div class="tips-grid" id="tips-grid"></div>
+</section>
+
+<div class="footer-cta">
+  <div class="eyebrow" style="background:rgba(74,222,128,.15);color:#4ade80;margin:0 auto 1.5rem;">Ready to run the playbook?</div>
+  <h2>Every student deserves a seat<br>at the investing table.</h2>
+  <p>Questions about roles, responsibilities, or how to get started? Your GS team is one message away.</p>
+  <div class="btn-row">
+    <a href="https://www.giftedsavings.org" class="btn btn-primary" target="_blank">Visit giftedsavings.org</a>
+    <a href="https://giftedsavings.org/contact" class="btn btn-ghost" target="_blank">Contact your GS team</a>
+  </div>
+</div>
+
+<script>
+var SHEET_ID = "2PACX-1vTHALiSPNTJd8xCUuoJftVHq2-inCwnE9gBhoq-vkanAk0GGQfs5UkBLY9LOjW8tVt5izdUk6Dtyytg";
+
+var COLORS = {
+  green:  {bg:"#dcfce7", mid:"#22c55e", text:"#16a34a"},
+  blue:   {bg:"#dbeafe", mid:"#3b82f6", text:"#2563eb"},
+  pink:   {bg:"#fce7f3", mid:"#ec4899", text:"#db2777"},
+  purple: {bg:"#ede9fe", mid:"#8b5cf6", text:"#7c3aed"},
+  amber:  {bg:"#fef3c7", mid:"#f59e0b", text:"#d97706"}
+};
+
+function parseCSV(text) {
+  var lines = text.trim().split("\n");
+  var headers = splitLine(lines[0]);
+  var rows = [];
+  for (var i = 1; i < lines.length; i++) {
+    if (!lines[i].trim()) continue;
+    var vals = splitLine(lines[i]);
+    var obj = {};
+    for (var j = 0; j < headers.length; j++) {
+      obj[headers[j]] = vals[j] ? vals[j].trim() : "";
+    }
+    rows.push(obj);
+  }
+  return rows;
+}
+
+function splitLine(line) {
+  var vals = [];
+  var cur = "";
+  var inQ = false;
+  for (var i = 0; i < line.length; i++) {
+    var ch = line[i];
+    if (ch === '"') {
+      inQ = !inQ;
+    } else if (ch === "," && !inQ) {
+      vals.push(cur.replace(/^"|"$/g, "").trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  vals.push(cur.replace(/^"|"$/g, "").trim());
+  return vals;
+}
+
+function fetchTab(tabName) {
+  var url = "https://docs.google.com/spreadsheets/d/e/" + SHEET_ID + "/pub?output=csv&sheet=" + encodeURIComponent(tabName);
+  return fetch(url).then(function(r) {
+    return r.text();
+  }).then(function(t) {
+    console.log("TAB=" + tabName + " RESPONSE LENGTH=" + (t ? t.length : 0) + " FIRST200=" + (t ? t.substring(0,200) : "EMPTY"));
+    if (!t || t.trim() === "") throw new Error("empty: " + tabName);
+    if (t.indexOf("<") === 0) throw new Error("HTML returned for: " + tabName);
+    var rows = parseCSV(t);
+    console.log("PARSED ROWS for " + tabName + ":", rows.length, "first row keys:", rows[0] ? Object.keys(rows[0]).join(",") : "none");
+    return rows;
+  });
+}
+
+function renderRoles(rows) {
+  var grid = document.getElementById("roles-grid");
+  grid.innerHTML = "";
+  rows.forEach(function(r, idx) {
+    var c = COLORS[r.color_class] || COLORS.green;
+    var isReq = r.required === "Required";
+    var resps = r.responsibilities.split("|");
+    var dots = resps.map(function(item) {
+      return "<li><span class='resp-dot' style='background:" + c.mid + "'></span>" + item.trim() + "</li>";
+    }).join("");
+    var card = document.createElement("div");
+    card.className = "role-card";
+    card.innerHTML =
+      "<div class='role-card-hd'>" +
+        "<div class='role-icon' style='background:" + c.bg + "'>" + r.role_emoji + "</div>" +
+        "<div>" +
+          "<div class='role-title'>" + r.role_title + "</div>" +
+          "<div class='role-tag'>" + r.role_tagline + "</div>" +
+          "<span class='badge " + (isReq ? "badge-req" : "badge-opt") + "'>" + r.required + "</span>" +
+        "</div>" +
+      "</div>" +
+      "<div class='toggle-hint'>See responsibilities <span class='toggle-arr'>v</span></div>" +
+      "<div class='role-expand'><div class='role-expand-in'><ul class='resp-list'>" + dots + "</ul></div></div>";
+    card.addEventListener("click", function() { toggleRole(card); });
+    grid.appendChild(card);
+    if (idx === 0) toggleRole(card);
+  });
+  renderStructure(rows);
+}
+
+function toggleRole(card) {
+  var exp = card.querySelector(".role-expand");
+  var isOpen = card.classList.contains("active");
+  document.querySelectorAll(".role-card").forEach(function(c) {
+    c.classList.remove("active");
+    c.querySelector(".role-expand").classList.remove("open");
+  });
+  if (!isOpen) {
+    card.classList.add("active");
+    exp.classList.add("open");
+  }
+}
+
+function renderStructure(roleRows) {
+  var grid = document.getElementById("school-grid");
+  var roleMap = {};
+  roleRows.forEach(function(r) { roleMap[r.role_id] = r; });
+
+  var structs = [
+    {title:"All schools -- required", color:"green", ids:["champion","roster","ambassadors"]},
+    {title:"Schools with advisement structure", color:"purple", ids:["champion","roster","ambassadors","advisement"]},
+    {title:"Schools with district partnership", color:"amber", ids:["champion","roster","ambassadors","advisement","district"]},
+    {title:"One person, many hats?", color:null, note:"In smaller schools, one person may hold more than one role. Document which person owns which responsibility so nothing falls through the cracks."}
+  ];
+
+  grid.innerHTML = structs.map(function(s) {
+    var c = s.color ? COLORS[s.color] : null;
+    var titleColor = c ? c.text : "#6b7280";
+    var bg = c ? c.bg : "#f9fafb";
+    var border = c ? c.mid : "#e5e7eb";
+    if (s.note) {
+      return "<div class='school-card' style='border-color:" + border + ";background:" + bg + "'>" +
+        "<div class='school-card-title' style='color:" + titleColor + "'>" + s.title + "</div>" +
+        "<p style='font-size:.78rem;color:#6b7280;line-height:1.65'>" + s.note + "</p></div>";
+    }
+    var pills = s.ids.map(function(id) {
+      var role = roleMap[id];
+      if (!role) return "";
+      var rc = COLORS[role.color_class] || COLORS.green;
+      return "<span class='pill' style='background:" + rc.bg + ";color:" + rc.text + "'>" + role.role_emoji + " " + role.role_title + "</span>";
+    }).join("");
+    return "<div class='school-card' style='border-color:" + border + ";background:" + bg + "'>" +
+      "<div class='school-card-title' style='color:" + titleColor + "'>" + s.title + "</div>" +
+      "<div class='pill-list'>" + pills + "</div></div>";
+  }).join("");
+}
+
+function renderChecklist(rows) {
+  var container = document.getElementById("cl-container");
+  var phases = {};
+  var order = [];
+  rows.forEach(function(r) {
+    if (!phases[r.phase_id]) {
+      phases[r.phase_id] = {number:r.phase_number, title:r.phase_title, subtitle:r.phase_subtitle, color:r.phase_color, tasks:[]};
+      order.push(r.phase_id);
+    }
+    phases[r.phase_id].tasks.push(r);
+  });
+  container.innerHTML = order.map(function(id) {
+    var p = phases[id];
+    var c = COLORS[p.color] || COLORS.green;
+    var tasks = p.tasks.map(function(t) {
+      var oc = COLORS[t.owner_color] || COLORS.green;
+      return "<div class='task-row'>" +
+        "<div class='chk' onclick='toggleCheck(this)'></div>" +
+        "<div class='task-lbl'>" + t.task + "</div>" +
+        "<span class='owner-tag' style='background:" + oc.bg + ";color:" + oc.text + "'>" + t.owner_label + "</span>" +
+        "</div>";
+    }).join("");
+    return "<div class='cl-card'>" +
+      "<div class='phase-hd' onclick='togglePhase(this)'>" +
+        "<div class='phase-num' style='background:" + c.bg + ";color:" + c.text + "'>" + p.number + "</div>" +
+        "<div class='phase-txt'><div class='phase-title'>" + p.title + "</div><div class='phase-sub'>" + p.subtitle + "</div></div>" +
+        "<span class='phase-arr'>v</span>" +
+      "</div>" +
+      "<div class='phase-body'>" + tasks + "</div>" +
+      "</div>";
+  }).join("");
+  updateProgress();
+}
+
+function togglePhase(hd) {
+  var body = hd.nextElementSibling;
+  var arr = hd.querySelector(".phase-arr");
+  var isOpen = body.classList.contains("open");
+  body.classList.toggle("open", !isOpen);
+  arr.classList.toggle("open", !isOpen);
+}
+
+function toggleCheck(box) {
+  box.classList.toggle("done");
+  updateProgress();
+}
+
+function updateProgress() {
+  var all = document.querySelectorAll(".chk");
+  var done = document.querySelectorAll(".chk.done");
+  var pct = all.length ? Math.round((done.length / all.length) * 100) : 0;
+  document.getElementById("prog-fill").style.width = pct + "%";
+  document.getElementById("prog-txt").textContent = done.length + " of " + all.length + " complete";
+}
+
+function renderTips(rows) {
+  var grid = document.getElementById("tips-grid");
+  grid.innerHTML = rows.map(function(t) {
+    var cs = t.coming_soon_note
+      ? "<div class='cs-tag'>Coming soon</div><p class='cs-note'>" + t.coming_soon_note + "</p>"
+      : "";
+    return "<div class='tip-card'>" +
+      "<span class='tip-emoji'>" + t.tip_emoji + "</span>" +
+      "<div class='tip-title'>" + t.tip_title + "</div>" +
+      "<p class='tip-body'>" + t.tip_body + "</p>" +
+      cs + "</div>";
+  }).join("");
+}
+
+function showError(msg) {
+  document.getElementById("loading").innerHTML =
+    "<p style='color:#dc2626;font-size:.9rem;padding:2rem;text-align:center;max-width:500px'>" + msg + "</p>";
+}
+
+fetchTab("Roles").then(function(roles) {
+  renderRoles(roles);
+  return fetchTab("Checklist");
+}).then(function(checklist) {
+  renderChecklist(checklist);
+  return fetchTab("Tips");
+}).then(function(tips) {
+  renderTips(tips);
+  document.getElementById("loading").style.display = "none";
+}).catch(function(err) {
+  showError("Could not load playbook content. Error: " + err.message + "<br><br>Check: Sheet is published as Entire Document and tab names are exactly Roles / Checklist / Tips");
+});
+</script>
+</body>
+</html>
